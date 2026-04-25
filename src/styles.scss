@@ -1,0 +1,33 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-bg: #f3efe7;
+  --color-surface: #ffffff;
+  --color-surface-soft: #ece6db;
+  --color-text: #1c1d22;
+  --color-text-muted: #5f6470;
+  --color-primary: #2c3240;
+  --color-primary-strong: #1f2430;
+  --color-accent: #b08b57;
+  --color-accent-strong: #8f6e43;
+  --color-border: #d9d0c1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #faf8f3 0%, var(--color-bg) 55%);
+  color: var(--color-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+img {
+  max-width: 100%;
+}

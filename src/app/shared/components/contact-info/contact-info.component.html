@@ -1,0 +1,22 @@
+<section class="contact-card" aria-label="Informacion de contacto">
+  <div class="contact-card__photo">
+    <img [src]="profile.photo" [alt]="profile.name" />
+  </div>
+
+  <div class="contact-card__info">
+    <h2>{{ profile.name }}</h2>
+    <p class="contact-card__role">{{ profile.role }}</p>
+    <p class="contact-card__bio">{{ profile.bio }}</p>
+
+    <div class="contact-card__social">
+      <a
+        *ngFor="let social of socialLinks"
+        [href]="social.url"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ social.label }}
+      </a>
+    </div>
+  </div>
+</section>
