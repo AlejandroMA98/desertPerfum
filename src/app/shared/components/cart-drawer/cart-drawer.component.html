@@ -1,0 +1,60 @@
+<div class="cart-drawer" [class.cart-drawer--open]="(isOpen$ | async) === true">
+  <button
+    class="cart-drawer__backdrop"
+    type="button"
+    aria-label="Cerrar carrito"
+    (click)="close()"
+  ></button>
+
+  <aside class="cart-drawer__panel" aria-label="Carrito de compra">
+    <header class="cart-drawer__header">
+      <div>
+        <h2>Carrito</h2>
+        <p>Productos seleccionados</p>
+      </div>
+      <button type="button" class="cart-drawer__close" (click)="close()">Cerrar</button>
+    </header>
+
+    <div class="cart-drawer__body" *ngIf="items$ | async as items">
+      <div class="cart-drawer__empty" *ngIf="!items.length">
+        Aun no has agregado productos.
+      </div>
+
+      <article class="cart-item" *ngFor="let item of items">
+        <img [src]="item.product.image" [alt]="item.product.name" />
+
+        <div class="cart-item__info">
+          <h3>{{ item.product.name }}</h3>
+          <p>{{ item.product.price }}</p>
+
+          <div class="cart-item__controls">
+            <button type="button" (click)="decrease(item)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="increase(item)">+</button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="cart-item__remove"
+          aria-label="Eliminar producto"
+          (click)="remove(item.product.id)"
+        >
+          x
+        </button>
+      </article>
+    </div>
+
+    <footer class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <strong>{{ total$ | async }}</strong>
+      </div>
+
+      <div class="cart-drawer__actions">
+        <button type="button" class="cart-drawer__secondary" (click)="clear()">Vaciar</button>
+        <button type="button" class="cart-drawer__primary">Continuar</button>
+      </div>
+    </footer>
+  </aside>
+</div>

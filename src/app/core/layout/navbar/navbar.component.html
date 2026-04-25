@@ -1,0 +1,27 @@
+<header class="navbar" [class.navbar--compact]="isCompact">
+  <a class="navbar__brand" routerLink="/">Desert Perfum</a>
+
+  <nav class="navbar__links" aria-label="Navegacion principal">
+    <a
+      *ngFor="let link of links"
+      [routerLink]="link.path"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+    >
+      {{ link.label }}
+    </a>
+  </nav>
+
+  <app-search-bar class="navbar__search"></app-search-bar>
+
+  <button class="navbar__cta" type="button" (click)="openCart()">
+    <span class="navbar__cart-icon" aria-hidden="true">🛍</span>
+    <span class="navbar__cta-label">Carrito</span>
+    <span class="navbar__cart-count" *ngIf="itemCount$ | async as itemCount; else emptyCart">
+      {{ itemCount }}
+    </span>
+    <ng-template #emptyCart>
+      <span class="navbar__cart-count navbar__cart-count--empty">0</span>
+    </ng-template>
+  </button>
+</header>
